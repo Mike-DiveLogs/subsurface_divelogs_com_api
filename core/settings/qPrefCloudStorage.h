@@ -20,6 +20,7 @@ class qPrefCloudStorage : public QObject {
 	Q_PROPERTY(bool diveshare_private READ diveshare_private WRITE set_diveshare_private NOTIFY diveshare_privateChanged);
 	Q_PROPERTY(QString divelogde_user READ divelogde_user WRITE set_divelogde_user NOTIFY divelogde_userChanged);
 	Q_PROPERTY(QString divelogde_pass READ divelogde_pass WRITE set_divelogde_pass NOTIFY divelogde_passChanged);
+	Q_PROPERTY(QString divelogscom_uid READ divelogscom_uid WRITE set_divelogscom_uid NOTIFY divelogscom_uidChanged);
 
 public:
 	static qPrefCloudStorage *instance();
@@ -53,6 +54,7 @@ public:
 	static bool diveshare_private();
 	static QString divelogde_user();
 	static QString divelogde_pass();
+	static QString divelogscom_uid();
 
 public slots:
 	static void set_cloud_auto_sync(bool value);
@@ -69,6 +71,7 @@ public slots:
 	static void set_diveshare_private(bool value);
 	static void set_divelogde_user(const QString &value);
 	static void set_divelogde_pass(const QString &value);
+	static void set_divelogscom_uid(const QString &value);
 
 signals:
 	void cloud_auto_syncChanged(bool value);
@@ -84,6 +87,7 @@ signals:
 	void diveshare_privateChanged(bool value);
 	void divelogde_userChanged(const QString &value);
 	void divelogde_passChanged(const QString &value);
+	void divelogscom_uidChanged(const QString &value);
 
 private:
 	qPrefCloudStorage() {}

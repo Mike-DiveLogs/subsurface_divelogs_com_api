@@ -93,6 +93,11 @@ TemplatePage {
 					if (fieldPassword.text !== PrefCloudStorage.divelogde_pass)
 						PrefCloudStorage.divelogde_pass = fieldPassword.text
 					manager.exportToWEB(selectedExport, fieldUserID.text, fieldPassword.text, anonymize.checked)
+                } else if (selectedExport === ExportType.EX_DIVELOGS_COM) {
+                    if (fieldUserID.text !== PrefCloudStorage.divelogscom_uid) {
+                        PrefCloudStorage.divelogscom_uid = fieldUserID.text
+                    }
+                    manager.exportToWEB(selectedExport, fieldUserID.text, fieldPassword.text, false)
 				} else {
 					if (fieldUserID.text !== PrefCloudStorage.diveshare_uid) {
 						        PrefCloudStorage.diveshare_uid = fieldUserID.text
@@ -156,6 +161,13 @@ TemplatePage {
 				explain.text = qsTr("Send the dive data to divelogs.de website.")
 			}
 		}
+        TemplateRadioButton {
+            text: qsTr("Upload divelogs.com")
+            onClicked: {
+                selectedExport = ExportType.EX_DIVELOGS_COM
+                explain.text = qsTr("Send the dive data to divelogs.com website.")
+            }
+        }
 		TemplateRadioButton {
 			text: qsTr("Upload DiveShare")
 			onClicked: {
@@ -197,6 +209,13 @@ TemplatePage {
 					statusText.text = ""
 					exportSelection.visible = false
 					uploadDialog.visible = true
+                } else if (selectedExport === ExportType.EX_DIVELOGSCOM) {
+                    textUserID.visible = true
+                    fieldUserID.visible = true
+                    fieldUserID.text = PrefCloudStorage.divelogscom_uid
+                    exportSelection.visible = false
+                    textPassword.visible = false
+                    uploadDialog.visible = true
 				} else if (selectedExport === ExportType.EX_DIVESHARE) {
 					textUserID.visible = true
 					fieldUserID.visible = true

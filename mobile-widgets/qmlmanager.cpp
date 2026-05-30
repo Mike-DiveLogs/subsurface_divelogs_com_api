@@ -2252,6 +2252,9 @@ void QMLManager::exportToWEB(export_types type, QString userId, QString password
 		case EX_DIVELOGS_DE:
 			uploadDiveLogsDE::instance()->doUpload(false, userId, password);
 			break;
+		case EX_DIVELOGS_COM:
+			uploadDiveLogsCom::instance()->doUpload(false, userId, anonymize);
+			break;
 		case EX_DIVESHARE:
 			uploadDiveShare::instance()->doUpload(false, userId, anonymize);
 			break;

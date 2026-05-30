@@ -773,6 +773,15 @@ int save_dives_logic(const char *filename, const bool select_only, bool anonymiz
 	return error;
 }
 
+int save_dives_export(struct membuffer *buf, const bool select_only, bool anonymize)
+{
+	int error = 0;
+
+	save_dives_buffer(buf, select_only, anonymize);
+
+	return error;
+}
+
 // This is executed in a separate thread with QtConcurrent::run
 // so we don't have access to NotificationWidget
 

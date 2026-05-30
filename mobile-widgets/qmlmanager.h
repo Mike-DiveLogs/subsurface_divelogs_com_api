@@ -81,6 +81,7 @@ public:
 		EX_DIVES_XML,
 		EX_DIVE_SITES_XML,
 		EX_DIVELOGS_DE,
+		EX_DIVELOGS_COM,
 		EX_DIVESHARE
 	};
 	Q_ENUM(export_types)

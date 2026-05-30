@@ -199,6 +199,8 @@ set(SUBSURFACE_CORE_LIB_SRCS
 	uploadDiveShare.h
 	uploadDiveLogsDE.cpp
 	uploadDiveLogsDE.h
+	uploadDiveLogsCom.cpp
+	uploadDiveLogsCom.h
 	version.cpp
 	version.h
 	videoframeextractor.cpp

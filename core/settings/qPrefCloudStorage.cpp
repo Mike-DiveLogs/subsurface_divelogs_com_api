@@ -123,3 +123,13 @@ void qPrefCloudStorage::set_divelogde_pass(const QString &value)
 	qPrefPrivate::propSetValue(keyFromGroupAndName("", "divelogde_pass"), value, QString());
 	emit instance()->divelogde_passChanged(value);
 }
+
+QString qPrefCloudStorage::divelogscom_uid()
+{
+	return qPrefPrivate::propValue(keyFromGroupAndName("", "divelogscom_uid"), QString()).toString();
+}
+void qPrefCloudStorage::set_divelogscom_uid(const QString &value)
+{
+	qPrefPrivate::propSetValue(keyFromGroupAndName("", "divelogscom_uid"), value, QString());
+	emit instance()->divelogscom_uidChanged(value);
+}

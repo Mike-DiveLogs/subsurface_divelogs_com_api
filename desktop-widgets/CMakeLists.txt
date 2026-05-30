@@ -80,6 +80,8 @@ set(SUBSURFACE_INTERFACE
 	divepicturewidget.h
 	diveplanner.cpp
 	diveplanner.h
+	divelogscomexportdialog.cpp
+	divelogscomexportdialog.h
 	diveshareexportdialog.cpp
 	diveshareexportdialog.h
 	divesiteimportdialog.cpp

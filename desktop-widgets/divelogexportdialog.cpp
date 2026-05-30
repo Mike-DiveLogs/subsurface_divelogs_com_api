@@ -20,6 +20,7 @@
 #include "backend-shared/exportfuncs.h"
 #include "desktop-widgets/mainwindow.h"
 #include "desktop-widgets/divelogexportdialog.h"
+#include "desktop-widgets/divelogscomexportdialog.h"
 #include "desktop-widgets/diveshareexportdialog.h"
 #include "desktop-widgets/subsurfacewebservices.h"
 #include "profile-widget/profilewidget2.h"
@@ -91,6 +92,8 @@ void DiveLogExportDialog::showExplanation()
 		ui->description->setText(tr("Comma separated values of the dive information. This includes most of the dive details but no profile information."));
 	} else if (ui->exportDivelogs->isChecked()) {
 		ui->description->setText(tr("Send the dive data to divelogs.de website."));
+	} else if (ui->exportDivelogsCom->isChecked()) {
+		ui->description->setText(tr("Send the dive data to divelogs.com website."));
 	} else if (ui->exportDiveshare->isChecked()) {
 		ui->description->setText(tr("Send the dive data to dive-share.appspot.com website."));
 	} else if (ui->exportWorldMap->isChecked()) {
@@ -184,6 +187,8 @@ void DiveLogExportDialog::on_buttonBox_accepted()
 								tr("CSV files") + " (*.csv)");
 		} else if (ui->exportDivelogs->isChecked()) {
 			DivelogsDeWebServices::instance()->prepareDivesForUpload(ui->exportSelected->isChecked());
+		} else if (ui->exportDivelogsCom->isChecked()) {
+			DiveLogsComExportDialog::instance()->prepareDivesForUpload(ui->exportSelected->isChecked());
 		} else if (ui->exportDiveshare->isChecked()) {
 			DiveShareExportDialog::instance()->prepareDivesForUpload(ui->exportSelected->isChecked());
 		} else if (ui->exportWorldMap->isChecked()) {
